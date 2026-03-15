@@ -1,0 +1,144 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "parallel-web-tools",
+  "title": "Parallel Web Tools",
+  "description": "AI-powered web search, content extraction, deep research, and entity discovery via the Parallel API.",
+  "icon": "extension-icon.png",
+  "author": "chrismessina",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Developer Tools",
+    "Productivity"
+  ],
+  "license": "MIT",
+  "preferences": [
+    {
+      "name": "apiKey",
+      "title": "Parallel API Key",
+      "description": "Your Parallel API key from parallel.ai",
+      "type": "password",
+      "required": true
+    }
+  ],
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search Web",
+      "description": "AI-powered web search using the Parallel API",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "query",
+          "placeholder": "Search query",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "preferences": [
+        {
+          "name": "searchMode",
+          "title": "Search Mode",
+          "description": "Controls how the search is performed",
+          "type": "dropdown",
+          "required": false,
+          "default": "one-shot",
+          "data": [
+            { "title": "One-Shot", "value": "one-shot" },
+            { "title": "Agentic", "value": "agentic" },
+            { "title": "Fast", "value": "fast" }
+          ]
+        },
+        {
+          "name": "maxResults",
+          "title": "Max Results",
+          "description": "Maximum number of search results to return",
+          "type": "textfield",
+          "required": false,
+          "default": "10"
+        }
+      ]
+    },
+    {
+      "name": "extract",
+      "title": "Extract URL Content",
+      "description": "Extract clean content from a URL using the Parallel API",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "url",
+          "placeholder": "https://example.com",
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "research",
+      "title": "Deep Research",
+      "description": "Run deep research on a question using the Parallel API",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "query",
+          "placeholder": "Research question",
+          "type": "text",
+          "required": false
+        }
+      ],
+      "preferences": [
+        {
+          "name": "processor",
+          "title": "Research Processor",
+          "description": "Processing tier — higher tiers are more thorough but slower",
+          "type": "dropdown",
+          "required": false,
+          "default": "core",
+          "data": [
+            { "title": "Lite", "value": "lite" },
+            { "title": "Base", "value": "base" },
+            { "title": "Core", "value": "core" },
+            { "title": "Pro", "value": "pro" },
+            { "title": "Ultra", "value": "ultra" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "findall",
+      "title": "Find Entities",
+      "description": "Discover entities from the web using the Parallel API",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "query",
+          "placeholder": "e.g. AI startups in healthcare",
+          "type": "text",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.104.9",
+    "@raycast/utils": "^1.17.0",
+    "parallel-web": "^0.3.2"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.0.4",
+    "@types/node": "22.13.10",
+    "@types/react": "19.0.10",
+    "eslint": "^9.22.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
